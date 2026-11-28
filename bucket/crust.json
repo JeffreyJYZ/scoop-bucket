@@ -28,6 +28,7 @@
     }
   },
   "notes": [
-    "Windows uses WebView2; install the WebView2 runtime if a crust app fails to open a window."
+    "Windows uses WebView2; install the WebView2 runtime if a crust app fails to open a window.",
+    "Scaffolded apps need `bun install` before `crust dev` or `crust build`; get Bun from https://bun.sh/."
   ]
 }

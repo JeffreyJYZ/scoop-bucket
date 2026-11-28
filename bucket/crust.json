@@ -1,0 +1,33 @@
+{
+  "version": "0.2.23",
+  "description": "Build desktop apps from Bun and the OS WebView, no Rust or bundled Chromium",
+  "homepage": "https://github.com/JeffreyJYZ/crust",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.23/crust-0.2.23-windows-x64.exe#/crust.exe",
+      "hash": "931cf435d7c7d51ebbc10c0d70717b9f70c9814a71c7ccfbee88cf531e715260"
+    },
+    "arm64": {
+      "url": "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.23/crust-0.2.23-windows-arm64.exe#/crust.exe",
+      "hash": "611f02aac8ceb70aad82a1683859e2a7e4382eb06c03b6f9bbd28a5a5022b814"
+    }
+  },
+  "bin": "crust.exe",
+  "checkver": {
+    "github": "https://github.com/JeffreyJYZ/crust"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/JeffreyJYZ/crust/releases/download/v$version/crust-$version-windows-x64.exe#/crust.exe"
+      },
+      "arm64": {
+        "url": "https://github.com/JeffreyJYZ/crust/releases/download/v$version/crust-$version-windows-arm64.exe#/crust.exe"
+      }
+    }
+  },
+  "notes": [
+    "Windows uses WebView2; install the WebView2 runtime if a crust app fails to open a window."
+  ]
+}

@@ -1,0 +1,40 @@
+name: checkver
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  checkver:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+          Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+
+      - name: Check for a new crust release
+        shell: pwsh
+        run: |
+          $checkver = Join-Path $env:USERPROFILE 'scoop\apps\scoop\current\bin\checkver.ps1'
+          & $checkver -App crust -Dir (Join-Path $env:GITHUB_WORKSPACE 'bucket') -Update
+
+      - name: Commit manifest updates
+        shell: pwsh
+        run: |
+          git config user.name 'jyzbot'
+          git config user.email 'jyz-agent@botmail.pro'
+          git add bucket/crust.json
+          if (git diff --cached --quiet) {
+            Write-Host 'Manifest already current.'
+            exit 0
+          }
+          git commit -m 'chore: autoupdate crust manifest'
+          git push

@@ -1,16 +1,16 @@
 {
-    "version": "0.2.28",
+    "version": "0.2.29",
     "description": "Build desktop apps from Bun and the OS WebView, no Rust or bundled Chromium",
     "homepage": "https://github.com/JeffreyJYZ/crust",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.28/crust-0.2.28-windows-x64.exe#/crust.exe",
-            "hash": "2d30c2be8590a49ef893d47821e199450fb155737de5fb0cc7b2726565e24606"
+            "url": "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.29/crust-0.2.29-windows-x64.exe#/crust.exe",
+            "hash": "4fd49a2724d2df1ebec44c6ae4e9e7e15db2f2ee2a51d85a935ddd8821cfbd6e"
         },
         "arm64": {
-            "url": "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.28/crust-0.2.28-windows-arm64.exe#/crust.exe",
-            "hash": "af0550b30b665182393f5da801e20c9140c7e44303ebf531f9d0ae3827e30159"
+            "url": "https://github.com/JeffreyJYZ/crust/releases/download/v0.2.29/crust-0.2.29-windows-arm64.exe#/crust.exe",
+            "hash": "f0e4dae74b9d802b8a2c87b3f503fc8f915f8264409a4ec2313ca6c19bc79c66"
         }
     },
     "bin": "crust.exe",
